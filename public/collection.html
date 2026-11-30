@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-theme="ulm">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Collection — Flashcards</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="/css/theme.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body class="min-h-screen bg-base-200 text-base-content">
+    <nav id="app-navbar"></nav>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-8 py-8 sm:py-10 space-y-6">
+      <header class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-6 border-b border-base-300">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-3">
+            <h1 id="collection-title" class="font-display text-3xl sm:text-4xl font-bold">
+              Loading...
+            </h1>
+            <span
+              id="cards-count"
+              class="font-mono-tabular text-xs font-medium bg-secondary text-base-content/75 px-2.5 py-1 rounded-sm"
+            >
+              0 cards
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5">
+          <button
+            id="add-card-btn"
+            type="button"
+            class="btn bg-base-100 border-base-300 hover:bg-secondary font-medium gap-1.5"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="M12 5v14" />
+            </svg>
+            Add Flashcard
+          </button>
+          <a id="take-test-btn" href="#" class="btn btn-primary font-semibold">Take Test</a>
+        </div>
+      </header>
+
+      <div id="collection-error" role="alert" class="alert alert-error hidden"></div>
+
+      <section id="cards-empty" class="primer-card primer-card-padded hidden">
+        <div class="flex flex-col items-center text-center gap-3 py-4">
+          <div class="w-10 h-10 rounded-md bg-secondary border border-base-300 flex items-center justify-center text-base-content/70">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14" />
+              <path d="M5 12h14" />
+            </svg>
+          </div>
+          <h2 class="font-display text-lg font-semibold">No flashcards in this collection</h2>
+          <p class="text-sm text-base-content/65 max-w-md">
+            Add your first question-and-answer card to unlock self-testing for this deck.
+          </p>
+        </div>
+      </section>
+
+      <section id="cards-grid" aria-label="Flashcards" class="space-y-4"></section>
+    </main>
+
+    <dialog id="card-modal" class="modal">
+      <div class="modal-box max-w-xl bg-base-100 border border-base-300">
+        <h3 id="card-modal-title" class="font-display text-xl font-bold mb-4">New Flashcard</h3>
+        <div id="card-modal-error" role="alert" class="alert alert-error hidden mb-4"></div>
+
+        <form id="card-form" class="space-y-4">
+          <div class="space-y-1.5">
+            <label for="front-text" class="label text-sm font-semibold text-base-content">
+              Front (Question)
+            </label>
+            <textarea
+              id="front-text"
+              required
+              rows="3"
+              placeholder="Enter question..."
+              class="textarea bg-base-100 border-base-300 w-full"
+            ></textarea>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="front-image" class="label text-sm font-medium text-base-content/75">
+              Front Image (optional)
+            </label>
+            <input
+              id="front-image"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+              class="file-input bg-base-100 border-base-300 w-full"
+            />
+            <label id="remove-front-row" class="label cursor-pointer justify-start gap-2 hidden">
+              <input id="remove-front-image" type="checkbox" class="checkbox checkbox-sm" />
+              <span class="text-sm">Remove current front image</span>
+            </label>
+          </div>
+
+          <div class="border-t border-base-300 my-2"></div>
+
+          <div class="space-y-1.5">
+            <label for="back-text" class="label text-sm font-semibold text-base-content">
+              Back (Answer)
+            </label>
+            <textarea
+              id="back-text"
+              required
+              rows="3"
+              placeholder="Enter answer..."
+              class="textarea bg-base-100 border-base-300 w-full"
+            ></textarea>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="back-image" class="label text-sm font-medium text-base-content/75">
+              Back Image (optional)
+            </label>
+            <input
+              id="back-image"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+              class="file-input bg-base-100 border-base-300 w-full"
+            />
+            <label id="remove-back-row" class="label cursor-pointer justify-start gap-2 hidden">
+              <input id="remove-back-image" type="checkbox" class="checkbox checkbox-sm" />
+              <span class="text-sm">Remove current back image</span>
+            </label>
+          </div>
+
+          <div class="modal-action">
+            <button
+              type="button"
+              class="btn bg-base-100 border-base-300 hover:bg-secondary"
+              onclick="card_modal.close()"
+            >
+              Cancel
+            </button>
+            <button id="save-card-btn" type="submit" class="btn btn-primary font-semibold">
+              Save
+            </button>
+          </div>
+        </form>
+      </div>
+      <form method="dialog" class="modal-backdrop">
+        <button>close</button>
+      </form>
+    </dialog>
+
+    <script>
+      window.card_modal = document.getElementById("card-modal");
+    </script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="/js/client/collection.js"></script>
+  </body>
+</html>
