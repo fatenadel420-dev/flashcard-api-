@@ -27,10 +27,14 @@ io.on("connection", (socket) => {
   });
 
   socket.on("study:finish", (data) => {
+
+    console.log("Study finished:", data);
     socket.broadcast.emit("study:activity", {
       text: `Finished ${data.collectionTitle} with ${data.accuracy}% accuracy`,
     });
   });
+
+
 
   socket.on("disconnect", () => {
     console.log("A user disconnected:", socket.id);

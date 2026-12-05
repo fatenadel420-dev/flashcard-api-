@@ -86,14 +86,16 @@ function showStudyToast(text: string): void {
 
   toast.appendChild(alertEl);
   toast.classList.remove("hidden");
+  console.log("Toast classes:", toast.className);
 
   if (toastTimer !== undefined) {
     window.clearTimeout(toastTimer);
   }
 
   toastTimer = window.setTimeout(() => {
-    toast?.classList.add("hidden");
-  }, 5000);
+  console.log("Hiding toast now");
+  toast?.classList.add("hidden");
+ }, 15000);
 }
 
 // Initialize Socket.IO
